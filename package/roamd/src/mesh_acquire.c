@@ -428,7 +428,7 @@ static int enroll_channel(struct acquire_ctx *c, const char *token)
 		 "command -v px5g >/dev/null 2>&1 || exit 3\n"
 		 "px5g selfsigned -newkey ec -pkeyopt ec_paramgen_curve:P-256 -days 3650 "
 		 "-keyout /etc/roamd-node.key -out /etc/roamd-node.crt -subj '/CN=%s' "
-		 "-addext subjectAltName=DNS:%s >/dev/null 2>&1 || exit 3\n"
+		 "-addext subjectAltName=IP:%s >/dev/null 2>&1 || exit 3\n"
 		 "uci set uhttpd.main.cert='/etc/roamd-node.crt'\n"
 		 "uci set uhttpd.main.key='/etc/roamd-node.key'\n"
 		 "uci commit uhttpd\n"
